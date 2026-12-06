@@ -1,6 +1,6 @@
 - Al día con Metrolist 14.1.0: casi 500 cambios nuevos
 - Reproductor rediseñado en pantalla completa, horizontal y PC, con opción de controles monocromáticos
-- Metrolist Wrapped ya está en español, con un capítulo nuevo de "edad musical"
+- Metrolist Wrapped trae un capítulo nuevo de "edad musical"
 - Filtros de la biblioteca mejorados, con controles de podcasts y canciones de tus listas y Me gusta en Canciones
 - Agregar canciones a listas de YouTube sin internet: se envían solas cuando vuelve la conexión
 - Quitar álbumes de la biblioteca desde su menú
