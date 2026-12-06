@@ -104,7 +104,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "autoDownloadOnLike",
                         "autoDownloadSavedCollections",
                         "persistentQueue",
-                        "promptContinuePlayback",
+                        "resumeOnOpenMode",
                         "rememberShuffleRepeat",
                         "persistentShuffle",
                         "legacyShuffle",
@@ -131,11 +131,18 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "behavior" -> {
-                    listOf("showLyricsOnPlayer", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
+                    listOf("showLyricsOnPlayer", "activeLyricsAboveArtwork", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
                 }
 
                 SettingsPageId.LYRICS to "display" -> {
-                    listOf("lyricsTextSize", "lyricsColor", "lyricsAnimation", "lyricsLineSpacing", "subtitleTextSize")
+                    listOf(
+                        "lyricsTextSize",
+                        "lyricsColor",
+                        "lyricsAnimation",
+                        "lyricsAlwaysShowBackgroundLines",
+                        "lyricsLineSpacing",
+                        "subtitleTextSize",
+                    )
                 }
 
                 SettingsPageId.LYRICS to "accessibility" -> {
@@ -162,8 +169,10 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 SettingsPageId.PLAYER_STYLE to "layout" -> {
                     listOf(
                         "playerType",
+                        "playerActionsAtBottom",
                         "playerThumbnailStyle",
                         "roundedPlayButton",
+                        "monochromePlayerControls",
                         "immersivePlayer",
                         "showPlayerCastButton",
                         "musicVideoPlaybackEnabled",

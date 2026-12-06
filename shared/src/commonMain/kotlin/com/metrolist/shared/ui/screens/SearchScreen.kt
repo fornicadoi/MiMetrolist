@@ -86,6 +86,9 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
+import com.metrolist.shared.ui.navigation.ContentMaxWidth
+import com.metrolist.shared.ui.navigation.widthBreakpoint
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.viewmodels.SearchViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -153,7 +156,7 @@ fun SearchScreen(
             modifier = Modifier.fillMaxSize().padding(paddingValues),
             contentAlignment = Alignment.TopCenter,
         ) {
-            val isWide = maxWidth > 600.dp
+            val isWide = maxWidth.widthBreakpoint >= AdaptiveWidthBreakpoint.MEDIUM
 
             Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (showSearchBar && mioSearchTitleVisible(query, isQuerySubmitted)) {
@@ -164,7 +167,7 @@ fun SearchScreen(
                         modifier = Modifier.fillMaxWidth().padding(end = searchBarEndPadding),
                         contentAlignment = Alignment.TopCenter,
                     ) {
-                        Box(modifier = if (isWide) Modifier.widthIn(max = 1400.dp).fillMaxWidth() else Modifier.fillMaxWidth()) {
+                        Box(modifier = if (isWide) Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth() else Modifier.fillMaxWidth()) {
                             SearchBar(
                                 query = query,
                                 onQueryChange = onQueryChange,

@@ -36,12 +36,14 @@ import com.metrolist.shared.generated.resources.suggested_to_host
 import com.metrolist.shared.listentogether.ListenTogetherRoomRole
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.editSongMetadata
+import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.resetSongMetadata
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerMenuAction
+import com.metrolist.shared.ui.components.isDislikedAsState
 import com.metrolist.shared.ui.components.rememberModalSheetState
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.EditSongDialog
@@ -127,7 +129,7 @@ fun SongMenu(
             deleteUploadAction = rememberDeleteUploadAction(song, database, onDismiss),
             onDismiss = { if (!downloadAction.isConfirming()) onDismiss() },
             isLiked = isLiked,
-            isDisliked = SongLikeState.isDisliked(song.id),
+            isDisliked = SongLikeState.isDislikedAsState(song.id),
             isGuest = isGuest,
             isPinned = speedDialToggle.isPinned,
             downloadState =
@@ -148,7 +150,7 @@ fun SongMenu(
                         Toast.LENGTH_SHORT,
                     ).show()
             },
-            onStartRadio = onStartRadio,
+            onStartRadio = onStartRadio?.takeUnless { song.isPodcast || song.isLocal || song.id.startsWith("local_") },
             onAddToPlaylist = {
                 if (onAddToPlaylist != null) {
                     onAddToPlaylist()
@@ -230,7 +232,7 @@ fun SongMenu(
     if (showDetails) {
         SongDetailsSheet(song = song, onDismiss = onDismiss)
     } else if (showEditDialog) {
-        val effectiveSong = SongMetadataState.apply(song)
+        val effectiveSong = SongMetadataState.displayed(song)
         EditSongDialog(
             title = effectiveSong.title,
             artist =

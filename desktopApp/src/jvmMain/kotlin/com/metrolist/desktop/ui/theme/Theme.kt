@@ -93,6 +93,7 @@ fun MetrolistTheme(
         seedColor = seedColor,
         darkTheme = isDark,
         pureBlack = pureBlack,
+        seedFromArtwork = UiState.seedFromArtwork,
         colorScheme = matugen?.let { if (isDark) it.dark else it.light },
     ) {
         // MiMetrolist: el mismo estilo personal que en Android.
