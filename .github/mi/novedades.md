@@ -1,11 +1,9 @@
-- Al día con Metrolist: casi 600 cambios nuevos desde la 14.0.1
-- Nuevo resumen "Metrolist Wrapped" en Inicio, además de Tu año en música
-- Recomendaciones de canciones dentro de tus listas, y agregar desde tus Me gusta o tu historial
-- Nuevo widget Expressive y widget de música renovado
-- Copias de seguridad automáticas programadas
-- Ecualizador con modo trayecto y limitador de picos
-- Detalles de canción con descripción, likes y estimación de dislikes
-- Tarjetas de historia para compartir canciones y letras
-- Puedes abrir la app directo en Descargas o Podcasts
-- Arreglos: la cola ya no se pierde al quitar la notificación pausada, Listen Together más estable y aviso cuando YouTube Music cierra tu sesión
-- Seguridad: compilada con la actualización de Java que corrige una vulnerabilidad
+- Al día con Metrolist 14.1.0: casi 500 cambios nuevos
+- Reproductor rediseñado en pantalla completa, horizontal y PC, con opción de controles monocromáticos
+- Metrolist Wrapped ya está en español, con un capítulo nuevo de "edad musical"
+- Filtros de la biblioteca mejorados, con controles de podcasts y canciones de tus listas y Me gusta en Canciones
+- Agregar canciones a listas de YouTube sin internet: se envían solas cuando vuelve la conexión
+- Quitar álbumes de la biblioteca desde su menú
+- Descargas más estables: se recuperan cuando YouTube rechaza el audio y la cola no se detiene
+- Listen Together más estable, también en redes locales
+- Arreglo: la sincronización diaria con Metrolist vuelve a funcionar
