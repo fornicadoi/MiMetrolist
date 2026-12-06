@@ -70,7 +70,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf dist
+          # dist/ffmpeg trae el FFmpeg preparado antes; lo demás se limpia.
+          [ -d dist ] && find dist -mindepth 1 -maxdepth 1 ! -name ffmpeg -exec rm -rf {} +
           base_version=$(sed -n 's/^appVersion=//p' gradle.properties | tr -d '\r')
           app_version="${base_version}+${GITHUB_SHA::7}"
           echo "APP_VERSION=${app_version}" >> "$GITHUB_ENV"
