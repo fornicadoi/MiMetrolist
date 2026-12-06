@@ -39,6 +39,11 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
+      - name: Preparar FFmpeg de escritorio
+        uses: ./.github/actions/desktop-ffmpeg
+        with:
+          platform: linux-x86_64
+
       - name: Preparar Gradle y JDK 25
         uses: ./.github/actions/prepare-ci-gradle
         with:
