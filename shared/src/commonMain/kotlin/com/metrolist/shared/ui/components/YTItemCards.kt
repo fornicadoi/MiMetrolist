@@ -121,7 +121,6 @@ import com.metrolist.shared.ui.navigation.AlbumArtworkSource
 import com.metrolist.shared.ui.navigation.navigationPageSource
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.navigation.rememberAlbumArtworkSource
-import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.theme.gridCellInset
 import com.metrolist.shared.ui.theme.gridCellShape
 import com.metrolist.shared.ui.theme.mioCorner
